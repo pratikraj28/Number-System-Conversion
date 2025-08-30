@@ -1,9 +1,16 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { InjectionToken } from '@angular/core';
 
-import { routes } from './app.routes';
-import { provideClientHydration } from '@angular/platform-browser';
+// Define an interface for the app configuration
+export interface AppConfig {
+  apiEndpoint: string;
+  environment: string;
+}
 
-export const appConfig: ApplicationConfig = {
-  providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes), provideClientHydration()]
+// Create an injection token for the configuration object
+export const APP_CONFIG = new InjectionToken<AppConfig>('app.config');
+
+// Define the configuration for the application
+export const APP_CONFIG_VALUES: AppConfig = {
+  apiEndpoint: 'https://api.example.com',  // Replace with your actual API endpoint
+  environment: 'production'  // Could be 'development', 'staging', etc.
 };

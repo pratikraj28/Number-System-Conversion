@@ -1,0 +1,21 @@
+<div class="container">
+  <h2>Number System Converter</h2>
+  <form (submit)="convert()">
+    <label for="number">Enter Number</label>
+    <input type="text" [(ngModel)]="number" name="number" id="number" required />
+
+    <label for="baseFrom">From Base</label>
+    <input type="number" [(ngModel)]="baseFrom" name="baseFrom" id="baseFrom" min="2" max="36" required />
+
+    <label for="baseTo">To Base</label>
+    <input type="number" [(ngModel)]="baseTo" name="baseTo" id="baseTo" min="2" max="36" required />
+
+    <button type="submit">Convert</button>
+  </form>
+
+  <!-- Display error message if present -->
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <!-- Display the result after conversion -->
+  <p *ngIf="result">Result: {{ result }}</p>
+</div>

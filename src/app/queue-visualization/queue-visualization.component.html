@@ -1,0 +1,21 @@
+<div class="queue-container">
+  <h2>Queue Visualization (FIFO)</h2>
+
+  <div class="form-section">
+    <input type="number" [(ngModel)]="inputNumber" placeholder="Enter number" />
+    <button (click)="enqueue()">Enqueue</button>
+    <button (click)="dequeue()" [disabled]="isQueueEmpty()">Dequeue</button>
+  </div>
+
+  <div *ngIf="currentElement !== null" class="current">
+    <p>Currently dequeued: {{ currentElement }}</p>
+  </div>
+
+  <div class="queue-visualization">
+    <h3>Queue:</h3>
+    <ul>
+      <li *ngFor="let item of queue">{{ item }}</li>
+    </ul>
+    <p *ngIf="isQueueEmpty()">Queue is empty.</p>
+  </div>
+</div>

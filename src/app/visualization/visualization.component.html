@@ -1,0 +1,33 @@
+<div class="visualization-container">
+  <h2>Number System Conversion Visualization</h2>
+
+  <form (submit)="convert()">
+    <label for="number">Enter Number</label>
+    <input type="text" [(ngModel)]="inputNumber" name="number" required />
+
+    <label for="baseFrom">From Base</label>
+    <input type="number" [(ngModel)]="baseFrom" name="baseFrom" min="2" max="36" required />
+
+    <label for="baseTo">To Base</label>
+    <input type="number" [(ngModel)]="baseTo" name="baseTo" min="2" max="36" required />
+
+    <button type="submit">Convert</button>
+  </form>
+
+  <div *ngIf="result">
+    <h3>Result: {{ result }}</h3>
+  </div>
+
+  <div *ngIf="steps.length > 0">
+    <h3>Conversion Steps:</h3>
+    <ul>
+      <li *ngFor="let step of steps">{{ step }}</li>
+    </ul>
+  </div>
+
+  <h3>Visualize Using Stack</h3>
+  <app-stack-visualization></app-stack-visualization>
+
+  <h3>Visualize Using Queue</h3>
+  <app-queue-visualization></app-queue-visualization>
+</div>

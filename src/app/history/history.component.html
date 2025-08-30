@@ -1,0 +1,9 @@
+<div class="history-container">
+  <h3>Conversion History</h3>
+  <ul>
+    <!-- Loop through the history and display each conversion -->
+    <li *ngFor="let item of getHistory()">
+      {{ item.number }} (Base {{ item.baseFrom }}) → {{ item.result }} (Base {{ item.baseTo }})
+    </li>
+  </ul>
+</div>

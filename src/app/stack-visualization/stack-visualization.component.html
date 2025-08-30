@@ -1,0 +1,21 @@
+<div class="stack-container">
+  <h2>Stack Visualization (LIFO)</h2>
+
+  <div class="form-section">
+    <input type="number" [(ngModel)]="inputNumber" placeholder="Enter number" />
+    <button (click)="push()">Push</button>
+    <button (click)="pop()" [disabled]="isStackEmpty()">Pop</button>
+  </div>
+
+  <div *ngIf="currentElement !== null" class="current">
+    <p>Currently popped: {{ currentElement }}</p>
+  </div>
+
+  <div class="stack-visualization">
+    <h3>Stack:</h3>
+    <ul>
+      <li *ngFor="let item of stack">{{ item }}</li>
+    </ul>
+    <p *ngIf="isStackEmpty()">Stack is empty.</p>
+  </div>
+</div>
